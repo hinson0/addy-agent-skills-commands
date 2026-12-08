@@ -1,5 +1,7 @@
 # Addy Agent Skills for Antigravity (`agy`)
 
+> 中文导读与速查见：[README.cn.md](README.cn.md)
+
 An auto-synced native [Google Antigravity (`agy`)](https://antigravity.google) plugin packaging all engineering skills, specialist subagents, shared references, and workflow slash commands (`addy-*`) from [Addy Osmani's `addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills).
 
 > **Upstream Credit**: All skills, specialist agents, references, and workflow commands are authored by [Addy Osmani](https://addyosmani.com) in [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) under the MIT License. Because Antigravity does not load `commands/*.toml` directly as slash commands, this repository automatically converts upstream `commands/*.toml` into native `skills/addy-<name>/SKILL.md` skills (`disable-model-invocation: true`) alongside all upstream `skills/`, `agents/`, and `references/`.
