@@ -1,6 +1,6 @@
 ---
 name: addy-planning
-description: "只读拆解需求为带验收标准与依赖顺序的垂直小任务（tasks/plan.md 与 tasks/todo.md）。"
+description: "Break work into small verifiable tasks with acceptance criteria and dependency ordering"
 disable-model-invocation: true
 ---
 

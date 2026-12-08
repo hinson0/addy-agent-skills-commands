@@ -1,6 +1,6 @@
 ---
 name: addy-review
-description: "执行五维 Code Review（正确性、可读性、架构、安全、性能），按严重级别给出定位与修复建议。"
+description: "Conduct a five-axis code review — correctness, readability, architecture, security, performance"
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: addy-test
-description: "执行 TDD 红→绿→重构流程写代码或修 Bug（Prove-It 模式：先复现红灯再修复）。"
+description: "Run TDD workflow — write failing tests, implement, verify. For bugs, use the Prove-It pattern."
 disable-model-invocation: true
 ---
 

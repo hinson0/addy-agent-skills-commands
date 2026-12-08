@@ -11,61 +11,61 @@
       "name": "addy-a11y",
       "kind": "command",
       "sourcePath": "commands/a11y.toml",
-      "description": "调用 accessibility-auditor 子代理做 WCAG 2.2 AA 无障碍专项审计（支持 Quick / Deep 模式）。"
+      "description": "Run an accessibility audit via the accessibility-auditor persona"
     },
     {
       "name": "addy-build",
       "kind": "command",
       "sourcePath": "commands/build.toml",
-      "description": "增量切片 + TDD（红→绿→全量回归→提交）写代码；加 auto 参数可在一次审批后自动跑完全部计划任务。"
+      "description": "Implement tasks incrementally — build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass."
     },
     {
       "name": "addy-code-simplify",
       "kind": "command",
       "sourcePath": "commands/code-simplify.toml",
-      "description": "保持行为完全不变的前提下化简代码、降低复杂度，每步验证测试通过。"
+      "description": "Simplify code for clarity and maintainability — reduce complexity without changing behavior"
     },
     {
       "name": "addy-constraints",
       "kind": "command",
       "sourcePath": "commands/constraints.toml",
-      "description": "定义并强制执行项目质量红线（CONSTRAINTS.md）；支持 check / guard / ratchet 子命令。"
+      "description": "Define and enforce this project's quality bar — interview, sane defaults, CONSTRAINTS.md"
     },
     {
       "name": "addy-planning",
       "kind": "command",
       "sourcePath": "commands/planning.toml",
-      "description": "只读拆解需求为带验收标准与依赖顺序的垂直小任务（tasks/plan.md 与 tasks/todo.md）。"
+      "description": "Break work into small verifiable tasks with acceptance criteria and dependency ordering"
     },
     {
       "name": "addy-review",
       "kind": "command",
       "sourcePath": "commands/review.toml",
-      "description": "执行五维 Code Review（正确性、可读性、架构、安全、性能），按严重级别给出定位与修复建议。"
+      "description": "Conduct a five-axis code review — correctness, readability, architecture, security, performance"
     },
     {
       "name": "addy-ship",
       "kind": "command",
       "sourcePath": "commands/ship.toml",
-      "description": "上线前门禁编排器：并行拉起 code-reviewer、security-auditor、test-engineer 三子代理汇总 GO/NO-GO 决议与回滚方案。"
+      "description": "Run the pre-launch checklist via parallel fan-out to specialist personas, then synthesize a go/no-go decision"
     },
     {
       "name": "addy-spec",
       "kind": "command",
       "sourcePath": "commands/spec.toml",
-      "description": "启动规格驱动开发（Spec-Driven Development）：写代码前先产出结构化 SPEC.md 或增量变更规格。"
+      "description": "Start spec-driven development — write a structured specification before writing code"
     },
     {
       "name": "addy-test",
       "kind": "command",
       "sourcePath": "commands/test.toml",
-      "description": "执行 TDD 红→绿→重构流程写代码或修 Bug（Prove-It 模式：先复现红灯再修复）。"
+      "description": "Run TDD workflow — write failing tests, implement, verify. For bugs, use the Prove-It pattern."
     },
     {
       "name": "addy-webperf",
       "kind": "command",
       "sourcePath": "commands/webperf.toml",
-      "description": "调用 web-performance-auditor 子代理做 Web 性能与 Core Web Vitals 专项审计（支持 Quick / Deep 模式）。"
+      "description": "Run a web performance audit via the web-performance-auditor persona"
     }
   ],
   "skills": [

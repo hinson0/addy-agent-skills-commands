@@ -1,6 +1,6 @@
 ---
 name: addy-ship
-description: "上线前门禁编排器：并行拉起 code-reviewer、security-auditor、test-engineer 三子代理汇总 GO/NO-GO 决议与回滚方案。"
+description: "Run the pre-launch checklist via parallel fan-out to specialist personas, then synthesize a go/no-go decision"
 disable-model-invocation: true
 ---
 

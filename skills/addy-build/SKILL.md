@@ -1,6 +1,6 @@
 ---
 name: addy-build
-description: "增量切片 + TDD（红→绿→全量回归→提交）写代码；加 auto 参数可在一次审批后自动跑完全部计划任务。"
+description: "Implement tasks incrementally — build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass."
 disable-model-invocation: true
 ---
 

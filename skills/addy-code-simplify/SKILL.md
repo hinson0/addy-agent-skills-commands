@@ -1,6 +1,6 @@
 ---
 name: addy-code-simplify
-description: "保持行为完全不变的前提下化简代码、降低复杂度，每步验证测试通过。"
+description: "Simplify code for clarity and maintainability — reduce complexity without changing behavior"
 disable-model-invocation: true
 ---
 
