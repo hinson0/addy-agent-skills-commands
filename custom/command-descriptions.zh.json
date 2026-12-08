@@ -1,0 +1,12 @@
+{
+  "addy-a11y": "调用 accessibility-auditor 子代理做 WCAG 2.2 AA 无障碍专项审计（支持 Quick / Deep 模式）。",
+  "addy-build": "增量切片 + TDD（红→绿→全量回归→提交）写代码；加 auto 参数可在一次审批后自动跑完全部计划任务。",
+  "addy-code-simplify": "保持行为完全不变的前提下化简代码、降低复杂度，每步验证测试通过。",
+  "addy-constraints": "定义并强制执行项目质量红线（CONSTRAINTS.md）；支持 check / guard / ratchet 子命令。",
+  "addy-planning": "只读拆解需求为带验收标准与依赖顺序的垂直小任务（tasks/plan.md 与 tasks/todo.md）。",
+  "addy-review": "执行五维 Code Review（正确性、可读性、架构、安全、性能），按严重级别给出定位与修复建议。",
+  "addy-ship": "上线前门禁编排器：并行拉起 code-reviewer、security-auditor、test-engineer 三子代理汇总 GO/NO-GO 决议与回滚方案。",
+  "addy-spec": "启动规格驱动开发（Spec-Driven Development）：写代码前先产出结构化 SPEC.md 或增量变更规格。",
+  "addy-test": "执行 TDD 红→绿→重构流程写代码或修 Bug（Prove-It 模式：先复现红灯再修复）。",
+  "addy-webperf": "调用 web-performance-auditor 子代理做 Web 性能与 Core Web Vitals 专项审计（支持 Quick / Deep 模式）。"
+}

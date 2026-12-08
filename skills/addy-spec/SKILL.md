@@ -1,6 +1,6 @@
 ---
 name: addy-spec
-description: "Start spec-driven development — write a structured specification before writing code"
+description: "启动规格驱动开发（Spec-Driven Development）：写代码前先产出结构化 SPEC.md 或增量变更规格。"
 disable-model-invocation: true
 ---
 

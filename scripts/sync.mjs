@@ -484,6 +484,11 @@ function main() {
       });
     }
 
+    const commandDescriptionsPath = path.join(REPO_ROOT, 'custom', 'command-descriptions.zh.json');
+    const customCommandDescriptions = fs.existsSync(commandDescriptionsPath)
+      ? JSON.parse(fs.readFileSync(commandDescriptionsPath, 'utf8'))
+      : {};
+
     // 2. Convert upstream `commands/*.toml` -> `skills/addy-<stem>/SKILL.md`
     const upstreamCommandsDir = path.join(upstreamRoot, 'commands');
     if (fs.existsSync(upstreamCommandsDir)) {
@@ -508,7 +513,12 @@ function main() {
         seenSkillNames.set(skillName, relSource);
 
         const rawToml = fs.readFileSync(path.join(upstreamCommandsDir, file), 'utf8');
-        const { description, prompt } = parseCommandToml(rawToml, relSource);
+        const { description: upstreamDesc, prompt } = parseCommandToml(rawToml, relSource);
+        const description =
+          typeof customCommandDescriptions[skillName] === 'string' &&
+          customCommandDescriptions[skillName].trim()
+            ? customCommandDescriptions[skillName].trim()
+            : upstreamDesc;
         const adaptedPrompt = adaptCommandPromptForAgy(prompt, allCommandStems);
         const skillMarkdown = buildCommandSkillMarkdown(skillName, description, adaptedPrompt);
 
@@ -523,6 +533,53 @@ function main() {
           description,
         });
       }
+    }
+
+    // 2b. Overlay any user-maintained skills from `custom/skills/*`
+    const customSkillsDir = path.join(REPO_ROOT, 'custom', 'skills');
+    if (fs.existsSync(customSkillsDir)) {
+      const customEntries = fs
+        .readdirSync(customSkillsDir, { withFileTypes: true })
+        .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      for (const entry of customEntries) {
+        const skillName = entry.name;
+        const srcDir = path.join(customSkillsDir, skillName);
+        if (!fs.existsSync(path.join(srcDir, 'SKILL.md'))) {
+          throw new Error(`Missing SKILL.md in custom skill: custom/skills/${skillName}`);
+        }
+        const destDir = path.join(stagedSkillsDir, skillName);
+        fs.rmSync(destDir, { recursive: true, force: true });
+        copyDirectoryFiltered(srcDir, destDir);
+
+        const stagedSkillMdPath = path.join(destDir, 'SKILL.md');
+        const normalized = normalizeSkillMarkdown(
+          fs.readFileSync(stagedSkillMdPath, 'utf8'),
+          skillName,
+        );
+        if (normalized.repaired) {
+          fs.writeFileSync(stagedSkillMdPath, normalized.content, 'utf8');
+        }
+
+        const existingCmd = commandSkillsMeta.find((item) => item.name === skillName);
+        const existingCore = coreSkillsMeta.find((item) => item.name === skillName);
+        if (existingCmd) {
+          existingCmd.description = normalized.description;
+          existingCmd.sourcePath = `custom/skills/${skillName}`;
+        } else if (existingCore) {
+          existingCore.description = normalized.description;
+          existingCore.sourcePath = `custom/skills/${skillName}`;
+        } else {
+          commandSkillsMeta.push({
+            name: skillName,
+            kind: 'custom',
+            sourcePath: `custom/skills/${skillName}`,
+            description: normalized.description,
+          });
+        }
+      }
+      commandSkillsMeta.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     // 3. Sync upstream specialist subagents (`agents/*.md`)

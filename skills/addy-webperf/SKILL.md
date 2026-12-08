@@ -1,6 +1,6 @@
 ---
 name: addy-webperf
-description: "Run a web performance audit via the web-performance-auditor persona"
+description: "调用 web-performance-auditor 子代理做 Web 性能与 Core Web Vitals 专项审计（支持 Quick / Deep 模式）。"
 disable-model-invocation: true
 ---
 

@@ -39,24 +39,25 @@ A GitHub Actions workflow (`.github/workflows/sync.yml`) runs daily at `02:00 UT
 
 1. Checks out `addyosmani/agent-skills` and reads `plugin.json` for the upstream version.
 2. Syncs all upstream `skills/*`, `agents/*.md`, `references/*`, and `LICENSE` (dereferencing symlinks cleanly and validating each `SKILL.md` frontmatter for Antigravity compatibility; skipping Claude-only `hooks/`).
-3. Converts every upstream `commands/<name>.toml` into a native manual-invocation skill `skills/addy-<name>/SKILL.md` (`disable-model-invocation: true`), rewriting slash self-references (`/build` → `/addy-build`, etc.) and adapting CLI-specific subagent notes for Antigravity.
-4. Copies the upstream version into `plugin.json`, records the upstream version and commit in `scripts/sync-state.json`, and updates the tables below. Pushes directly to `main` only when content or version changed.
+3. Converts every upstream `commands/<name>.toml` into a native manual-invocation skill `skills/addy-<name>/SKILL.md` (`disable-model-invocation: true`), applying Chinese descriptions from `custom/command-descriptions.zh.json`, rewriting slash self-references (`/build` → `/addy-build`, etc.), and adapting CLI-specific subagent notes for Antigravity.
+4. Overlays any custom skills placed under `custom/skills/` (if present) on top of `skills/` so personal customizations survive every upstream sync while respecting Antigravity's flat one-level `skills/<name>/SKILL.md` layout.
+5. Copies the upstream version into `plugin.json`, records the upstream version and commit in `scripts/sync-state.json`, and updates the tables below. Pushes directly to `main` only when content or version changed.
 
 ## Included Workflow Commands (`addy-*`)
 
 <!-- COMMANDS:START -->
 | Command Skill | Upstream Command | Description |
 | :--- | :--- | :--- |
-| `/addy-a11y` | `commands/a11y.toml` | Run an accessibility audit via the accessibility-auditor persona |
-| `/addy-build` | `commands/build.toml` | Implement tasks incrementally — build, test, verify, commit. Add "auto" to run the whole plan in one approved pass. |
-| `/addy-code-simplify` | `commands/code-simplify.toml` | Simplify code for clarity and maintainability — reduce complexity without changing behavior |
-| `/addy-constraints` | `commands/constraints.toml` | Define and enforce this project's quality bar — interview, sane defaults, CONSTRAINTS.md |
-| `/addy-planning` | `commands/planning.toml` | Break work into small verifiable tasks with acceptance criteria and dependency ordering |
-| `/addy-review` | `commands/review.toml` | Conduct a five-axis code review — correctness, readability, architecture, security, performance |
-| `/addy-ship` | `commands/ship.toml` | Run the pre-launch checklist via parallel fan-out to specialist personas, then synthesize a go/no-go decision |
-| `/addy-spec` | `commands/spec.toml` | Start spec-driven development — write a structured specification before writing code |
-| `/addy-test` | `commands/test.toml` | Run TDD workflow — write failing tests, implement, verify. For bugs, use the Prove-It pattern. |
-| `/addy-webperf` | `commands/webperf.toml` | Run a web performance audit via the web-performance-auditor persona |
+| `/addy-a11y` | `commands/a11y.toml` | 调用 accessibility-auditor 子代理做 WCAG 2.2 AA 无障碍专项审计（支持 Quick / Deep 模式）。 |
+| `/addy-build` | `commands/build.toml` | 增量切片 + TDD（红→绿→全量回归→提交）写代码；加 auto 参数可在一次审批后自动跑完全部计划任务。 |
+| `/addy-code-simplify` | `commands/code-simplify.toml` | 保持行为完全不变的前提下化简代码、降低复杂度，每步验证测试通过。 |
+| `/addy-constraints` | `commands/constraints.toml` | 定义并强制执行项目质量红线（CONSTRAINTS.md）；支持 check / guard / ratchet 子命令。 |
+| `/addy-planning` | `commands/planning.toml` | 只读拆解需求为带验收标准与依赖顺序的垂直小任务（tasks/plan.md 与 tasks/todo.md）。 |
+| `/addy-review` | `commands/review.toml` | 执行五维 Code Review（正确性、可读性、架构、安全、性能），按严重级别给出定位与修复建议。 |
+| `/addy-ship` | `commands/ship.toml` | 上线前门禁编排器：并行拉起 code-reviewer、security-auditor、test-engineer 三子代理汇总 GO/NO-GO 决议与回滚方案。 |
+| `/addy-spec` | `commands/spec.toml` | 启动规格驱动开发（Spec-Driven Development）：写代码前先产出结构化 SPEC.md 或增量变更规格。 |
+| `/addy-test` | `commands/test.toml` | 执行 TDD 红→绿→重构流程写代码或修 Bug（Prove-It 模式：先复现红灯再修复）。 |
+| `/addy-webperf` | `commands/webperf.toml` | 调用 web-performance-auditor 子代理做 Web 性能与 Core Web Vitals 专项审计（支持 Quick / Deep 模式）。 |
 <!-- COMMANDS:END -->
 
 ## Included Core Skills

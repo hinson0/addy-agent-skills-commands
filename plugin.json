@@ -12,7 +12,6 @@
   "suggestedPrompts": [
     "Run /addy-spec to write a structured specification before writing code",
     "Run /addy-build to implement the next task incrementally with TDD",
-    "Run /addy-review to conduct a five-axis code review on current changes",
     "Run /addy-ship to run parallel pre-launch review with code-reviewer, security-auditor, and test-engineer"
   ]
 }

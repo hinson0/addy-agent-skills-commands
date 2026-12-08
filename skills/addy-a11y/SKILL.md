@@ -1,6 +1,6 @@
 ---
 name: addy-a11y
-description: "Run an accessibility audit via the accessibility-auditor persona"
+description: "调用 accessibility-auditor 子代理做 WCAG 2.2 AA 无障碍专项审计（支持 Quick / Deep 模式）。"
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: addy-constraints
-description: "Define and enforce this project's quality bar — interview, sane defaults, CONSTRAINTS.md"
+description: "定义并强制执行项目质量红线（CONSTRAINTS.md）；支持 check / guard / ratchet 子命令。"
 disable-model-invocation: true
 ---
 
