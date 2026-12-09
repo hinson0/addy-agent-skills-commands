@@ -1,14 +1,14 @@
 {
-  "name": "addy-agent-skills-for-agy",
-  "displayName": "Addy Agent Skills",
-  "version": "0.6.19",
-  "description": "Auto-synced Antigravity plugin packaging all engineering skills, specialist subagents, and addy-* workflow command skills from addyosmani/agent-skills.",
+  "name": "addy-agent-skills-commands",
+  "displayName": "Addy Agent Skills Commands",
+  "version": "1.0.0",
+  "description": "Standalone Antigravity plugin providing the 10 /addy-* workflow command skills to pair with addyosmani/agent-skills.",
   "author": {
     "name": "hinson0",
     "url": "https://github.com/hinson0"
   },
-  "homepage": "https://github.com/hinson0/addy-agent-skills-for-agy",
-  "repository": "https://github.com/hinson0/addy-agent-skills-for-agy",
+  "homepage": "https://github.com/hinson0/addy-agent-skills-commands",
+  "repository": "https://github.com/hinson0/addy-agent-skills-commands",
   "suggestedPrompts": [
     "Run /addy-spec to write a structured specification before writing code",
     "Run /addy-build to implement the next task incrementally with TDD",
