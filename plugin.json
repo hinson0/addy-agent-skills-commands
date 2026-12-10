@@ -3,6 +3,7 @@
   "displayName": "Addy Agent Skills Commands",
   "version": "1.0.0",
   "description": "Standalone Antigravity plugin providing the 10 /addy-* workflow command skills to pair with addyosmani/agent-skills.",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "hinson0",
     "url": "https://github.com/hinson0"
